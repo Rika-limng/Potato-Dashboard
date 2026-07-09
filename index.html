@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parumleo Orient Compensation Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PO</div>
+          <div>
+            <p class="eyebrow">Parumleo Orient</p>
+            <h1>Compensation Dashboard</h1>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Dashboard sections">
+          <button class="tab is-active" data-tab="summary">Summary</button>
+          <button class="tab" data-tab="analysis">Compensation Analysis</button>
+          <button class="tab" data-tab="news">Market News</button>
+        </nav>
+        <div class="company-note">
+          <p>Singapore shipping group with operations in Singapore, Nagoya, Shanghai, Hong Kong and Mundra.</p>
+          <p>HR focus: AI-enabled improvements across a 50-person HR function.</p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Prototype for GitHub Pages</p>
+            <h2 id="pageTitle">Summary</h2>
+          </div>
+          <div class="status-pill" id="marketStatus">Market file checked on load</div>
+        </section>
+
+        <section class="panel active-panel" id="summaryPanel">
+          <div class="filter-bar" id="filterBar"></div>
+          <div class="kpi-grid" id="summaryKpis"></div>
+          <div class="grid two">
+            <article class="block">
+              <div class="block-head">
+                <h3>Payroll by Office</h3>
+                <span id="visibleCount"></span>
+              </div>
+              <div id="officeChart" class="bar-chart"></div>
+            </article>
+            <article class="block">
+              <div class="block-head">
+                <h3>Employee Distribution</h3>
+                <select id="distributionSelect" aria-label="Distribution view">
+                  <option value="Department">Department</option>
+                  <option value="Job Level">Job Level</option>
+                  <option value="Country">Country</option>
+                  <option value="Gender">Gender</option>
+                </select>
+              </div>
+              <div id="distributionChart" class="bar-chart compact"></div>
+            </article>
+          </div>
+          <article class="block">
+            <div class="block-head">
+              <h3>Employee Compensation Table</h3>
+              <input id="employeeSearch" type="search" placeholder="Search name, title, department" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Office</th>
+                    <th>Department</th>
+                    <th>Level</th>
+                    <th>Salary</th>
+                    <th>Compa</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="analysisPanel">
+          <div class="notice hidden" id="marketNotice">
+            <div>
+              <strong>Updated market data detected.</strong>
+              <span>The compensation specialist appears to have changed the market workbook.</span>
+            </div>
+            <button id="refreshForMarket">Refresh</button>
+          </div>
+          <div class="grid three">
+            <article class="block">
+              <h3>Band Coverage</h3>
+              <div id="bandDonut" class="donut"></div>
+            </article>
+            <article class="block">
+              <h3>Compa-Ratio by Level</h3>
+              <div id="compaByLevel" class="bar-chart compact"></div>
+            </article>
+            <article class="block">
+              <h3>Market Structure</h3>
+              <div id="marketStructure" class="mini-stack"></div>
+            </article>
+          </div>
+          <article class="block">
+            <div class="block-head">
+              <h3>Employee vs Company Band and Market</h3>
+              <select id="analysisGroup" aria-label="Analysis group">
+                <option value="Department">Department</option>
+                <option value="Job Level">Job Level</option>
+                <option value="Country">Country</option>
+              </select>
+            </div>
+            <div id="rangeChart" class="range-chart"></div>
+          </article>
+          <article class="block">
+            <div class="block-head">
+              <h3>Priority Review List</h3>
+              <span>Employees outside band or compa-ratio below 0.90 / above 1.15</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Job</th>
+                    <th>Salary</th>
+                    <th>Min / Mid / Max</th>
+                    <th>Compa</th>
+                    <th>Signal</th>
+                  </tr>
+                </thead>
+                <tbody id="priorityRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="newsPanel">
+          <div class="notice hidden" id="newsNotice">
+            <div>
+              <strong>New relevant report detected.</strong>
+              <span>Refresh this tab to update the news list.</span>
+            </div>
+            <button id="refreshNews">Refresh News</button>
+          </div>
+          <div class="block news-toolbar">
+            <div>
+              <h3>Live News Monitor</h3>
+              <p id="newsMeta">Checking configured topics every 30 seconds.</p>
+            </div>
+            <div class="button-row">
+              <button id="runNewsCheck">Check Now</button>
+              <button id="openTopics">Open Topics JSON</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="block">
+              <h3>AI-Style Summary</h3>
+              <div id="newsSummary" class="summary-copy"></div>
+            </article>
+            <article class="block">
+              <h3>Tracked Topics</h3>
+              <div id="topicChips" class="chips"></div>
+            </article>
+          </div>
+          <article class="block">
+            <div class="block-head">
+              <h3>Latest Reports</h3>
+              <span id="newsCount"></span>
+            </div>
+            <div id="newsList" class="news-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
